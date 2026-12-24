@@ -79,7 +79,7 @@ Optional arguments
 
 * ``group_by_demographics``: If specified, will group the aggregate by demographics for each gender and each age group. Only works with aggregated viewers export.
 * ``force_rebuild``: Force the reconstruction of the export. See `Asynchronous usage`_. Note that this parameter is active as soon as it is given in the query. Hence both ``force_rebuild=1`` and ``force_rebuild=true`` would force a rebuild, but ``force_rebuild=false`` also does.
-* ``content_ids``: If specified, will filter the results to show only the relevant content id's. Optional argument, only works with viewers_apc and the proof of play exports. Specify one or more content id's separated by a comma.
+* ``content_ids``: If specified, will filter the results to show only the relevant content id's. Optional argument, only works with viewers, viewers_apc, extrapolated_watchers and the proof of play exports. The viewers and extrapolated_watchers exports then only count the viewers who paid attention to one of these contents. Specify one or more content id's separated by a comma.
 * ``average_content_duration``: Only relevant for IM IAB and Targeted IM exports.
 * ``status_only``: Only report on the export status, do not retrieve the data. Note that this parameter is active as soon as it is given in the query. Hence both ``status_only=1`` and ``status_only=true`` would activate this option, but ``status_only=false`` also does.
 
@@ -1538,7 +1538,7 @@ And the following metrics, which apply to the current aggregate:
 Note
 """"
 
-The only time resolution available for this and other IM exports is 1h.
+The only time resolution available for this export is 1h.
 In case where the IM is zero during the daytime, an attempt is made to use a backup value instead, based eiter on historic data of the location or averaging similar locations.
 The hourly Impression Multipliers are calculated following the recommendations of the Interactive Advertising Bureau, ie by following this formula:
 
@@ -1624,7 +1624,7 @@ And the following metrics, which apply to the current aggregate:
 Note
 """"
 
-The only time resolution available for this and other IM exports is 1h.
+This export needs a time resolution: ``finest`` is not available.
 In case where the IM is zero during the daytime, an attempt is made to use a backup value instead, based eiter on historic data of the location or averaging similar locations.
 The hourly Impression Multipliers are calculated using the OTS.
 
@@ -1703,7 +1703,7 @@ Finally, the multiplier is also totalled per gender across all age brackets:
 Note
 """"
 
-The only time resolution available for this and other IM exports is 1h.
+This export needs a time resolution: ``finest`` is not available.
 The ``average_content_duration`` optional argument may be used with this export.
 
 Example
